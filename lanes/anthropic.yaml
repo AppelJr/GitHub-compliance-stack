@@ -1,0 +1,8 @@
+# anthropic lane definition
+id: anthropic
+legal_name: Anthropic
+policy: policy/allowlist.json
+scar_company: anthropic
+network: off_by_default
+external_memory: off_by_default
+status: skeleton

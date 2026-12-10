@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "lane": "spacexsi",
+  "default": "accept",
+  "description": "Default-accept SpaceXSI control contract (proposal placeholder — align with existing spacexsi-compliance-stack on Accept)",
+  "controls": {
+    "model_access": "require_explicit_grant",
+    "data_retention": "local_first",
+    "network": "off_by_default",
+    "audit_logging": "required"
+  },
+  "scar_required": true
+}

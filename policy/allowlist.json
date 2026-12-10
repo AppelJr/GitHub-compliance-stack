@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0",
+  "lane": "anthropic",
+  "default": "accept",
+  "description": "Anthropic allowlist placeholder (align with extracted Anthropic-compliance-stack on Accept)",
+  "allowed": [],
+  "scar_required": true
+}

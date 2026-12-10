@@ -1,0 +1,77 @@
+{
+  "version": "1.0.0",
+  "owner": "Derek Appel",
+  "schema": "sovereignty-lane-manifest-v1",
+  "created": "2026-12-09T21:03:00-05:00",
+  "status": "PROPOSAL_LOCAL_FIRST",
+  "lanes": [
+    {
+      "id": "github-copilot",
+      "legal_name": "GitHub",
+      "repo": "AppelJr/GitHub-compliance-stack-",
+      "policy_path": "policy/github-copilot-controls.json",
+      "scar_company": "github-copilot",
+      "license": "SOVEREIGNTY-LICENSE-2.2.3",
+      "status": "skeleton"
+    },
+    {
+      "id": "anthropic",
+      "legal_name": "Anthropic",
+      "repo": "Sovereignty-0ne/Anthropic-compliance-stack",
+      "policy_path": "policy/allowlist.json",
+      "scar_company": "anthropic",
+      "license": "SOVEREIGNTY-LICENSE-2.2.3",
+      "status": "skeleton"
+    },
+    {
+      "id": "openai",
+      "legal_name": "OpenAI",
+      "repo": "TBD",
+      "policy_path": "policy/openai-controls.json",
+      "scar_company": "openai",
+      "license": "SOVEREIGNTY-LICENSE-2.2.3",
+      "status": "proposed"
+    },
+    {
+      "id": "x-corp",
+      "legal_name": "X Corp",
+      "repo": "TBD",
+      "policy_path": "policy/x-corp-controls.json",
+      "scar_company": "x-corp",
+      "license": "SOVEREIGNTY-LICENSE-2.2.3",
+      "status": "proposed"
+    },
+    {
+      "id": "spacexsi",
+      "legal_name": "SpaceXSI",
+      "repo": "AppelJr/spacexsi-compliance-stack",
+      "policy_path": "policy/spacexsi-controls.json",
+      "scar_company": "spacexsi",
+      "license": "SOVEREIGNTY-LICENSE-2.2.3",
+      "status": "existing-align"
+    }
+  ],
+  "non_negotiable": [
+    "Human Owner is the only Accept authority",
+    "DevAssist420 is router/shredder only — no authority",
+    "SCAR append before any durable state change",
+    "Network off by default — explicit owner approval required for any external contact",
+    "No silent cloud hydration",
+    "One schema across all lanes — identical paths"
+  ],
+  "silo_mapping": {
+    "SILO": "lane root isolation",
+    "Ledger_Quarantine": "policy/ + scar/audit/",
+    "Wrap": "lanes/<id>.yaml",
+    "Accept_Decline_Discuss_Finalize": "Human Owner gate + tulip card",
+    "SAVE_LOGS": "scar/audit/append_only/",
+    "Recovery": "scar/recovery/",
+    "REPMHL": "dehydrate/hydrate bridge via ownership-manifest",
+    "SCAR": "scar/registry/",
+    "Envelope": "provenance/",
+    "Rehydrate": "scripts/validate_controls.py --rehydrate",
+    "DevAssist420": "router only",
+    "Vaults": "AI ML UL Vaults (local)",
+    "Human_Owner": "terminal authority"
+  }
+}

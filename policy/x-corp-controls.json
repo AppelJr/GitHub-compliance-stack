@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "lane": "x-corp",
+  "default": "accept",
+  "description": "Default-accept X Corp control contract (proposal placeholder — replace with authoritative content on Accept)",
+  "controls": {
+    "model_access": "require_explicit_grant",
+    "data_retention": "local_first",
+    "network": "off_by_default",
+    "audit_logging": "required"
+  },
+  "scar_required": true
+}
