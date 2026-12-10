@@ -1,0 +1,8 @@
+# github-copilot lane definition
+id: github-copilot
+legal_name: GitHub
+policy: policy/github-copilot-controls.json
+scar_company: github-copilot
+network: off_by_default
+external_memory: off_by_default
+status: skeleton

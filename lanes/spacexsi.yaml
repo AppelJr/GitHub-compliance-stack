@@ -1,0 +1,8 @@
+# spacexsi lane definition
+id: spacexsi
+legal_name: SpaceXSI
+policy: policy/spacexsi-controls.json
+scar_company: spacexsi
+network: off_by_default
+external_memory: off_by_default
+status: existing-align

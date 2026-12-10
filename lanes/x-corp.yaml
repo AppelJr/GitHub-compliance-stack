@@ -1,0 +1,8 @@
+# x-corp lane definition
+id: x-corp
+legal_name: X Corp
+policy: policy/x-corp-controls.json
+scar_company: x-corp
+network: off_by_default
+external_memory: off_by_default
+status: proposed

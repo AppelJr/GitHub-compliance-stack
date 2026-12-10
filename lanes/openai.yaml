@@ -1,0 +1,8 @@
+# openai lane definition
+id: openai
+legal_name: OpenAI
+policy: policy/openai-controls.json
+scar_company: openai
+network: off_by_default
+external_memory: off_by_default
+status: proposed
