@@ -1,0 +1,51 @@
+{
+  "schema": "github-copilot-compliance-controls/v1",
+  "organization": "GitHub",
+  "lane_owner": "GitHub Copilot",
+  "status": "IMPLEMENTATION_SCAFFOLD",
+  "scope": ["this repository", "GitHub PR validation here", "Copilot-assisted changes proposed here"],
+  "default_decision": "DENY",
+  "authority_order": ["human_owner", "verified_identity_and_explicit_scope", "policy_and_risk_gate", "copilot_proposal", "independent_checks_and_human_review", "explicit_human_decision"],
+  "invariants": {
+    "model_output_is_authority": false,
+    "evidence_is_permission": false,
+    "memory_is_opt_in": true,
+    "unknown_state_denies": true,
+    "expired_or_revoked_authorization_stops_work": true,
+    "secrets_in_repository_or_logs_allowed": false,
+    "deployment_authorized_by_ci": false
+  },
+  "authorization": {
+    "protected_operations_require_explicit_scope": true,
+    "revision_bound": true,
+    "expiry_required": true,
+    "revocation_supported": true,
+    "same_request_denial_limit": 3,
+    "after_denial_limit": "ESCALATE_TO_OWNER_NO_AUTOMATIC_RETRY"
+  },
+  "data_handling": {
+    "provider_output": "UNTRUSTED_PROPOSAL",
+    "private_memory_default": "NO_ACCESS",
+    "sharing_requires_explicit_owner_authorization": true,
+    "quarantine_owner_visible": true,
+    "recovery_requires_new_authorization": true
+  },
+  "github_ci": {
+    "pull_request": true,
+    "workflow_dispatch": true,
+    "permissions": {"contents": "read"},
+    "write_permissions": false,
+    "deployment": false,
+    "provider_credentials": false,
+    "pull_request_target": false,
+    "third_party_actions_require_full_commit_sha": true
+  },
+  "evidence": {
+    "exact_revision_required": true,
+    "independent_verification_required_for_pass": true,
+    "ci_log_is_durable_scar": false,
+    "integrity_hash_is_signature_or_authorization": false
+  },
+  "status_vocabulary": ["PASS", "FAIL", "BLOCKED", "NOT_RUN", "UNPROVEN", "STALE"],
+  "external_controls_not_proven_here": ["GitHub branch protection/rulesets", "Copilot product settings", "identity proofing and key custody", "independent reviewer assignment", "device or organization compliance", "provider isolation and lease enforcement", "durable signed SCAR and external anchoring", "complete secret detection", "regulatory compliance"]
+}
