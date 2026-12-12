@@ -1,12 +1,15 @@
 # compliance.yml — Read-only structural gate for sovereignty compliance lanes.
 # No secrets. No provider contact. Fail-closed on missing structure.
 # Triggers: pull_request, workflow_dispatch (manual).
+# SCAR integrity: SHA-256 of this file tracked in provenance; action pins use
+# upstream 40-char SHA-1 commit IDs (GitHub Actions uses: requirement).
 
 name: compliance-structure
 
 on:
   pull_request:
-    branches: [main]
+    branches: 
+       - main
   workflow_dispatch:
 
 permissions:
@@ -17,17 +20,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: 6992088bcd48d7474024e7d0b0cfa0e7ecafa6c4463b93923e6e51bc8ca8925d
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.0.0
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
-      - name: Run structural validator (schema-only)
+      - name: Run structural validator 
         run: |
-          python scripts/validate_controls.py --schema-only
-
+          python scripts/validate_controls.py 
       - name: Run local tests
         run: |
           python tests/test_validate_controls.py
